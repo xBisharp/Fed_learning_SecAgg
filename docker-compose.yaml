@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  secagg-server:
+    build: .
+    command: python3 server.py
+    networks:
+      - thesis-net
+    ports:
+      - "5000:5000"
+
+  client-a:
+    build: .
+    command: python3 client.py A
+    environment:
+      - SERVER_URL=http://secagg-server:5000
+    networks:
+      - thesis-net
+    depends_on:
+      - secagg-server
+
+  client-b:
+    build: .
+    command: python3 client.py B
+    environment:
+      - SERVER_URL=http://secagg-server:5000
+    networks:
+      - thesis-net
+    depends_on:
+      - secagg-server
+
+  client-c:
+    build: .
+    command: python3 client.py C
+    environment:
+      - SERVER_URL=http://secagg-server:5000
+    networks:
+      - thesis-net
+    depends_on:
+      - secagg-server
+
+  client-d:
+    build: .
+    command: python3 client.py D
+    environment:
+      - SERVER_URL=http://secagg-server:5000
+    networks:
+      - thesis-net
+    depends_on:
+      - secagg-server
+networks:
+  thesis-net:
+    driver: bridge
